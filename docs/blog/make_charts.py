@@ -1,7 +1,8 @@
 # ruff: noqa: D103, E501  (one-off chart script: long chart titles, one chart per function)
 """Charts for the DEV write-up in docs/blog/ (run: python docs/blog/make_charts.py).
 
-Reads only files already in the repository's data/ folder:
+Reads only local files under data/ (git-ignored; written by the bench and real-data
+commands in docs/blog/BLOG.md, "Try it yourself"):
   - data/exports/batch/<scenario>_s<seed>/  simulated races with Ground Truth (10 Hz)
   - data/sc_out/simply_clipping/            Simply Clipping estimates on those races
   - data/sc_real/jpn2026_nor/               Simply Clipping on the real 2026 Japanese GP (OpenF1)

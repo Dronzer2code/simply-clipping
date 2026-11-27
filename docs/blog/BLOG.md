@@ -4,11 +4,11 @@
 
 ## Fifteen seconds on lap 47
 
-Suzuka, 29 March 2026. Lap 47 of the Japanese Grand Prix. Lando Norris dives past Lewis Hamilton into the chicane and comes out ahead.
+Suzuka, 29 March 2026. Lap 47 of the Japanese Grand Prix. Lando Norris passes Lewis Hamilton.
 
 Fifteen seconds later, Hamilton is back in front.
 
-A real pit wall would have seen that coming. Norris had spent his battery making the pass. Hamilton had saved some, and the next straight was long. Under the 2026 rules that is the whole fight: **the car with electricity left on the straight wins it.**
+A real pit wall would have seen that coming. Norris had just spent battery making the pass, and the next straight was long. Under the 2026 rules that is the whole fight: **the car with electricity left on the straight wins it.**
 
 The catch is that no team can see another team's battery. You see your own car down to the joule. Rivals you see through public timing and a speed trace.
 
@@ -27,7 +27,7 @@ This post covers how that works, how we checked it against 30 races it had never
 
 ## What I Built
 
-**We Are Racing, Not Testing** is a desktop Formula 1 pit-wall simulator for the 2026 rules. You play the **race engineer** of one car. The name is a pit-wall joke: you get one race, so every call counts.
+**We Are Racing, Not Testing** is a desktop Formula 1 pit-wall simulator for the 2026 rules. You play the **race engineer** of one car.
 
 It has two halves:
 
@@ -101,7 +101,8 @@ python main.py                                   # the pit wall
 
 # or check the claims in this post from the command line:
 python -m pitwall_sim.race.engine --headless --track suzuka --rules 2026_post_miami --seed 42
-python -m pitwall_sim.bench --sc-module simply_clipping --scenario normal --seeds 6
+python -m pitwall_sim.bench --sc-module simply_clipping --scenario all --seeds 6-10
+python -m simply_clipping.real_data --session 11253 --our NOR --out data/sc_real/jpn2026_nor
 python docs/blog/make_charts.py                  # rebuilds every chart in this post
 ```
 
@@ -311,7 +312,7 @@ Team **Crispy Croissant**: @dronzer2code, [TEAMMATE 2], [TEAMMATE 3], [TEAMMATE 
 The 2026 races are full of moments where a car "suddenly ran out of speed". Now you can see it coming 15 seconds early, from the same public data everyone else has. Good decisions are made on good estimates, and this tool shows you both.
 
 **Repo:** https://github.com/Dronzer2code/simply-clipping
-**Every chart in this post:** `python docs/blog/make_charts.py` (reads only files in the repo's `data/` folder)
+**Every chart in this post:** `python docs/blog/make_charts.py`, after the bench and real-data commands above have written their files to `data/`
 **Real data:** OpenF1 session 11253, 2026 Japanese Grand Prix
 
 *Personal, non-commercial project. Real team and driver names are used for personal use only; the simulator can switch to a fictional grid. Not affiliated with Formula 1, the FIA or any team.*
